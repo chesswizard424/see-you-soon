@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Favoured ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#ffd1dc,#ffe6ee);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    padding:20px;
+}
+
+.card{
+    background:#fff;
+    width:100%;
+    max-width:650px;
+    padding:40px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 15px 35px rgba(0,0,0,.15);
+    animation:fadeIn .7s ease;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+h1{
+    font-size:42px;
+    color:#ff4f95;
+    margin-bottom:15px;
+}
+
+h2{
+    margin:20px 0;
+    color:#333;
+}
+
+p{
+    font-size:18px;
+    color:#555;
+    margin:10px 0;
+    line-height:1.6;
+}
+
+button{
+    padding:13px 28px;
+    border:none;
+    border-radius:30px;
+    font-size:17px;
+    cursor:pointer;
+    margin:10px;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+.yes{
+    background:#ff4f95;
+    color:white;
+}
+
+.no{
+    background:#ddd;
+    color:#333;
+}
+
+.confirm{
+    background:#ff4f95;
+    color:white;
+}
+
+input[type="date"]{
+    padding:12px;
+    font-size:17px;
+    border:2px solid #ffb3cc;
+    border-radius:10px;
+    margin-top:20px;
+}
+
+.hidden{
+    display:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<!-- PAGE 1 -->
+
+<div id="page1">
+
+<h1>Hi Favoured 🌸</h1>
+
+<p>I made this little surprise just for you.</p>
+
+<p>Every moment we've shared has been special, and I'd really love to spend more time with you. 😊</p>
+
+<h2>Would you like to hang out sometime? ❤️</h2>
+
+<button class="yes" onclick="showPage2()">Yes ❤️</button>
+
+<button class="no" onclick="alert('No worries 😊')">
+Maybe another time
+</button>
+
+</div>
+
+<!-- PAGE 2 -->
+
+<div id="page2" class="hidden">
+
+<h1>Yay! 🎉</h1>
+
+<p>You just made my day! ❤️</p>
+
+<p>Please choose a date that works for you.</p>
+
+<input type="date" id="date">
+
+<br><br>
+
+<button class="confirm" onclick="sendReply()">
+Confirm ❤️
+</button>
+
+</div>
+
+<!-- PAGE 3 -->
+
+<div id="page3" class="hidden">
+
+<h1>Perfect! 🥰</h1>
+
+<p>I can't wait to see you, Favoured. ❤️</p>
+
+<p>Thank you for saying yes!</p>
+
+</div>
+
+</div>
+
+<script>
+
+// Prevent selecting past dates
+const today = new Date().toISOString().split("T")[0];
+document.getElementById("date").min = today;
+
+// Go to page 2
+function showPage2(){
+    document.getElementById("page1").classList.add("hidden");
+    document.getElementById("page2").classList.remove("hidden");
+}
+
+// Send WhatsApp reply
+function sendReply(){
+
+    const selectedDate = document.getElementById("date").value;
+
+    if(selectedDate === ""){
+        alert("Please choose a date first ❤️");
+        return;
+    }
+
+    const formattedDate = new Date(selectedDate).toLocaleDateString(
+        "en-GB",
+        {
+            weekday:"long",
+            day:"numeric",
+            month:"long",
+            year:"numeric"
+        }
+    );
+
+    const phone = "254111396540";
+
+    const message =
+`Hi Chess Wizard 😊
+
+I'd love to hang out with you! ❤️
+
+The date that works best for me is:
+
+${formattedDate}
+
+Looking forward to seeing you! 🥰`;
+
+    window.open(
+        `https://wa.me/${phone}?text=${encodeURIComponent(message)}`,
+        "_blank"
+    );
+
+    document.getElementById("page2").classList.add("hidden");
+    document.getElementById("page3").classList.remove("hidden");
+}
+
+</script>
+
+</body>
+</html>
